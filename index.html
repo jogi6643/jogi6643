@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Jogi's Learning Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--panel2:#17223a;--text:#eef3ff;--muted:#9eacc7;--line:#263550;--accent:#7c9cff;--cyan:#62d6ce}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1b2b52 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{padding:56px 0 30px}.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:12px 0}.intro{color:var(--muted);max-width:680px;font-size:17px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:#dce6ff;background:#111b30}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 28px}.stat{background:#111a2c;border:1px solid var(--line);border-radius:16px;padding:16px}.stat strong{font-size:24px;display:block}.stat span{color:var(--muted);font-size:13px}
+.toolbar{position:sticky;top:0;z-index:5;background:#0b1020eF;backdrop-filter:blur(14px);padding:14px 0;border-block:1px solid var(--line)}
+input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:8px;overflow:auto;padding:12px 0 2px}.filter{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:transparent;color:var(--muted);cursor:pointer}.filter.active{background:#263a67;color:white;border-color:#587bd0}
+section{padding:28px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:16px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{display:flex;flex-direction:column;min-height:190px;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:18px;transition:.18s}.card:hover{transform:translateY(-3px);border-color:#5975b5}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.emoji{font-size:23px}.tag{font-size:11px;color:#c9d7ff;border:1px solid #3b4e75;padding:3px 8px;border-radius:999px}.card h3{font-size:17px;margin:12px 0 5px}.card p{margin:0;color:var(--muted);font-size:13px;flex:1}.open{margin-top:16px;color:var(--cyan);font-weight:650;font-size:13px}.empty{display:none;color:var(--muted);padding:25px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:24px 0 42px;color:var(--muted);font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){header{padding-top:38px}.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <div class="eyebrow">Personal Developer Workspace</div>
+ <h1>Jogi's Learning Hub <span aria-hidden="true">🚀</span></h1>
+ <p class="intro">One place for all my learning platforms, engineering projects, AI experiments and interview preparation. Search a topic and jump straight into the repository.</p>
+ <div class="links">
+  <a class="pill" href="https://github.com/jogi6643" target="_blank" rel="noopener">↗ GitHub Profile</a>
+  <a class="pill" href="https://github.com/jogi6643?tab=repositories" target="_blank" rel="noopener">All Repositories</a>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="projectCount">18</strong><span>Learning & project links</span></div>
+  <div class="stat"><strong>5</strong><span>Learning categories</span></div>
+  <div class="stat"><strong>24/7</strong><span>Your personal study hub</span></div>
+ </div>
+</header>
+<div class="toolbar">
+ <div class="wrap">
+  <input id="search" type="search" placeholder="Search projects, skills or topics…" aria-label="Search projects">
+  <div class="filters" id="filters">
+   <button class="filter active" data-filter="All">All</button>
+   <button class="filter" data-filter="AI & GenAI">AI & GenAI</button>
+   <button class="filter" data-filter="Backend & JavaScript">Backend & JavaScript</button>
+   <button class="filter" data-filter="Cloud & DevOps">Cloud & DevOps</button>
+   <button class="filter" data-filter="Interview Prep">Interview Prep</button>
+   <button class="filter" data-filter="Other Learning">Other Learning</button>
+  </div>
+ </div>
+</div>
+<main class="wrap">
+ <section>
+  <div class="section-head"><h2>Explore your projects</h2><p id="resultCount">Showing all projects</p></div>
+  <div class="grid" id="cards">
+   <a class="card" data-category="AI & GenAI" data-search="voice ai voicebot stt tts langgraph mcp streaming" href="https://github.com/jogi6643/voice-boot" target="_blank" rel="noopener"><div class="top"><span class="emoji">🎙️</span><span class="tag">AI & GenAI</span></div><h3>Voice AI Platform</h3><p>Voicebot architecture, streaming flow, barge-in, LangGraph, RAG and MCP integration.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="AI & GenAI" data-search="production rag api fastapi chroma ollama redis docker retrieval" href="https://github.com/jogi6643/production-rag-api" target="_blank" rel="noopener"><div class="top"><span class="emoji">🧠</span><span class="tag">AI & GenAI</span></div><h3>Production RAG API</h3><p>Retrieval-augmented generation API with source-grounded answers, caching and Docker.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="AI & GenAI" data-search="langgraph langchain agentic ai workflow tools state" href="https://github.com/jogi6643/langgraph-langchain-agent" target="_blank" rel="noopener"><div class="top"><span class="emoji">🔀</span><span class="tag">AI & GenAI</span></div><h3>LangGraph & LangChain Agent</h3><p>Agent workflows, graph state, middleware, tools and human approval patterns.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="AI & GenAI" data-search="mcp server model context protocol json rpc tools python" href="https://github.com/jogi6643/mcp-server" target="_blank" rel="noopener"><div class="top"><span class="emoji">🔌</span><span class="tag">AI & GenAI</span></div><h3>MCP Server</h3><p>Model Context Protocol server, tool discovery, validation and JSON-RPC.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="AI & GenAI" data-search="agent tools rag guardrails tool calling chroma python" href="https://github.com/jogi6643/agent-tools" target="_blank" rel="noopener"><div class="top"><span class="emoji">🤖</span><span class="tag">AI & GenAI</span></div><h3>AI Agent Tools</h3><p>Tool calling, RAG, grounding checks, guardrails and validation examples.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="AI & GenAI" data-search="genai learning llm prompt engineering ollama python" href="https://github.com/jogi6643/genai-learning" target="_blank" rel="noopener"><div class="top"><span class="emoji">📚</span><span class="tag">AI & GenAI</span></div><h3>GenAI Learning Lab</h3><p>LLM basics, prompt engineering, providers, guardrails and experiments.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="AI & GenAI" data-search="gen ai learning" href="https://github.com/jogi6643/gen-ai-learning" target="_blank" rel="noopener"><div class="top"><span class="emoji">✨</span><span class="tag">AI & GenAI</span></div><h3>Gen-AI Learning</h3><p>Additional GenAI learning repository and practice material.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="AI & GenAI" data-search="rag chat retrieval augmented generation" href="https://github.com/jogi6643/rag-chat" target="_blank" rel="noopener"><div class="top"><span class="emoji">💬</span><span class="tag">AI & GenAI</span></div><h3>RAG Chat</h3><p>RAG-based chat application and retrieval experiments.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="AI & GenAI" data-search="shopkart support agent chatapp ai chatbot" href="https://github.com/jogi6643/shopKart-support-agent-chatapp" target="_blank" rel="noopener"><div class="top"><span class="emoji">🛍️</span><span class="tag">AI & GenAI</span></div><h3>ShopKart Support Agent</h3><p>Customer-support chat application and AI agent project.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="Backend & JavaScript" data-search="javascript node js learning" href="https://github.com/jogi6643/js-node-learning" target="_blank" rel="noopener"><div class="top"><span class="emoji">🟨</span><span class="tag">Backend & JavaScript</span></div><h3>JavaScript & Node.js Learning</h3><p>JavaScript fundamentals and Node.js practice material.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="Backend & JavaScript" data-search="nodejs api backend rest" href="https://github.com/jogi6643/nodejsapi" target="_blank" rel="noopener"><div class="top"><span class="emoji">⚙️</span><span class="tag">Backend & JavaScript</span></div><h3>Node.js API</h3><p>Backend API development and Node.js implementation practice.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="Backend & JavaScript" data-search="node js chat application websocket" href="https://github.com/jogi6643/node-js-chat-application" target="_blank" rel="noopener"><div class="top"><span class="emoji">💻</span><span class="tag">Backend & JavaScript</span></div><h3>Node.js Chat Application</h3><p>Chat application project for backend and real-time concepts.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="Cloud & DevOps" data-search="aws learning cloud" href="https://github.com/jogi6643/aws-learning" target="_blank" rel="noopener"><div class="top"><span class="emoji">☁️</span><span class="tag">Cloud & DevOps</span></div><h3>AWS Learning</h3><p>Cloud concepts, AWS practice and implementation notes.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="Cloud & DevOps" data-search="aws docker kubernetes mastery devops" href="https://github.com/jogi6643/aws-docker-kubernetes-mastery" target="_blank" rel="noopener"><div class="top"><span class="emoji">🐳</span><span class="tag">Cloud & DevOps</span></div><h3>AWS, Docker & Kubernetes</h3><p>Cloud, containers and orchestration learning path.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="Cloud & DevOps" data-search="kafka event streaming messaging" href="https://github.com/jogi6643/kafka" target="_blank" rel="noopener"><div class="top"><span class="emoji">📨</span><span class="tag">Cloud & DevOps</span></div><h3>Kafka Learning</h3><p>Event streaming and messaging concepts.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="Interview Prep" data-search="ai interview guide genai interview preparation" href="https://github.com/jogi6643/ai-interview-guide" target="_blank" rel="noopener"><div class="top"><span class="emoji">🎯</span><span class="tag">Interview Prep</span></div><h3>AI Interview Guide</h3><p>AI and GenAI interview preparation resources.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="Interview Prep" data-search="ai interview academy acadamy" href="https://github.com/jogi6643/ai-interview-acadamy" target="_blank" rel="noopener"><div class="top"><span class="emoji">🏫</span><span class="tag">Interview Prep</span></div><h3>AI Interview Academy</h3><p>Interview learning and practice repository.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="Interview Prep" data-search="interview questions preparation" href="https://github.com/jogi6643/interview" target="_blank" rel="noopener"><div class="top"><span class="emoji">📝</span><span class="tag">Interview Prep</span></div><h3>Interview Preparation</h3><p>Technical interview notes and preparation material.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="Other Learning" data-search="git in one video git github tutorial" href="https://github.com/jogi6643/git-in-one-video" target="_blank" rel="noopener"><div class="top"><span class="emoji">🌿</span><span class="tag">Other Learning</span></div><h3>Git in One Video</h3><p>Git and GitHub learning resource.</p><span class="open">Open repository ↗</span></a>
+   <a class="card" data-category="Other Learning" data-search="react native portfolio mobile" href="https://github.com/jogi6643/React-native-portfolio" target="_blank" rel="noopener"><div class="top"><span class="emoji">📱</span><span class="tag">Other Learning</span></div><h3>React Native Portfolio</h3><p>Mobile development and portfolio project.</p><span class="open">Open repository ↗</span></a>
+  </div>
+  <div class="empty" id="empty">No matching project found. Try another keyword.</div>
+ </section>
+</main>
+<footer><div class="wrap">Made for personal learning & quick access · <a href="https://github.com/jogi6643" target="_blank" rel="noopener">github.com/jogi6643</a></div></footer>
+<script>
+const cards=[...document.querySelectorAll('.card')],search=document.getElementById('search'),buttons=[...document.querySelectorAll('.filter')];let category='All';
+function render(){const q=search.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const okCat=category==='All'||c.dataset.category===category;const okText=(c.innerText+' '+c.dataset.search).toLowerCase().includes(q);const show=okCat&&okText;c.style.display=show?'flex':'none';if(show)n++});document.getElementById('resultCount').textContent='Showing '+n+' of '+cards.length+' projects';document.getElementById('empty').style.display=n?'none':'block'}
+search.addEventListener('input',render);buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;buttons.forEach(x=>x.classList.toggle('active',x===b));render()}));document.getElementById('projectCount').textContent=cards.length;render();
+</script>
+</body>
+</html>
